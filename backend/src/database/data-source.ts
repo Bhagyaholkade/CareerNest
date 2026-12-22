@@ -10,8 +10,8 @@ export default new DataSource({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
     extra: {
-    allowPublicKeyRetrieval: process.env.DB_HOST === 'localhost',
-  },
+        allowPublicKeyRetrieval: process.env.DB_HOST === 'localhost',
+    },
   entities: [join(__dirname, '..', '**', '*.entity.js')],
   migrations: [join(__dirname, 'migrations', '*.js')],
 });

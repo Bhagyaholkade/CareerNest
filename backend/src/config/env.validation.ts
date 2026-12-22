@@ -6,7 +6,7 @@ class EnvironmentVariables {
   NODE_ENV: string = 'development';
 
   @Type(() => Number) @IsInt() @Min(1) @Max(65535)
-  PORT: number = 3000;
+  PORT: number = 4000;
 
   @IsString() @IsNotEmpty()
   DB_HOST!: string;
