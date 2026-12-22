@@ -14,7 +14,12 @@ async function bootstrap() {
   );
 
   if (config.get('NODE_ENV') !== 'production') {
-    const options = new DocumentBuilder().setTitle('CareerNest API').setVersion('1.0').build();
+    const options = new DocumentBuilder()
+      .setTitle('CareerNest API')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, options));
   }
 

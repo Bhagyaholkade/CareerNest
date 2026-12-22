@@ -1,5 +1,5 @@
 import { plainToInstance, Type } from 'class-transformer';
-import { IsIn, IsInt, IsNotEmpty, IsString, Max, Min, validateSync } from 'class-validator';
+import { IsIn, IsInt, IsNotEmpty, IsString, Max, Min, MinLength, validateSync } from 'class-validator';
 
 class EnvironmentVariables {
   @IsIn(['development', 'test', 'production'])
@@ -22,6 +22,9 @@ class EnvironmentVariables {
 
   @IsString() @IsNotEmpty()
   DB_NAME!: string;
+
+  @IsString() @MinLength(32)
+  JWT_SECRET!: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {
