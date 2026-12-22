@@ -10,6 +10,7 @@ import { ProfilesModule } from './profiles/profiles.module';
 import { SkillsModule } from './skills/skills.module';
 import { CompaniesModule } from './companies/companies.module';
 import { JobsModule } from './jobs/jobs.module';
+import { ApplicationsModule } from './applications/applications.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { JobsModule } from './jobs/jobs.module';
     SkillsModule,
     CompaniesModule,
     JobsModule,
+    ApplicationsModule,
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
